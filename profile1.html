@@ -183,7 +183,7 @@
         <article class="card"><span class="badge">Handcrafted</span><strong data-i18n="s3">Mandala Art</strong><span style="color:var(--muted);" data-i18n="s3d">Detailed geometric patterns on paper and canvas.</span></article>
         <article class="card"><span class="badge">Custom Gift</span><strong data-i18n="s4">Personalized Art</strong><span style="color:var(--muted);" data-i18n="s4d">Custom portraits, keepsakes, and occasion artwork.</span></article>
         <article class="card"><span class="badge">Spaces</span><strong data-i18n="s5">Wall Painting</strong><span style="color:var(--muted);" data-i18n="s5d">Nursery, playroom, and home accent murals.</span></article>
-        <article class="card"><span class="badge">Interactive</span><strong data-i18n="s6">Sand Art</strong><span style="color:var(--muted);" data-i18n="s6d">Textured layered sand artwork and kids' activity kits.</span></article>
+        <article class="card"><span class="badge">Interactive</span><strong data-i18n="s6">Sand Art</strong><span style="color:var(--muted);" data-i18n="s6d">Textured layered sand artwork and kids activity kits.</span></article>
       </div>
     </section>
 
@@ -269,14 +269,14 @@
     const WHATSAPP_NUMBER = ''; // Add country code + number, e.g., '919876543210'
 
     const artworks = [
-      { file: 'assets/IMG_20261223_152553258_DOC.jpg', title: 'Cockatoo Sketch', cat: 'birds' },
-      { file: 'assets/IMG_20261223_152525584_DOC.jpg', title: 'Pair of Birds', cat: 'birds' },
-      { file: 'assets/IMG_20261223_152352349_DOC.jpg', title: 'Strawberry Hat Girl', cat: 'kids' },
-      { file: 'assets/IMG_20261223_151836734_DOC.jpg', title: 'Princess Gown Sketch', cat: 'kids' },
-      { file: 'assets/IMG_20261223_152301684_HDR_PORTRAIT.jpg', title: 'Yashoda & Baby Krishna', cat: 'devotional' },
-      { file: 'assets/IMG_20261223_152128908_DOC.jpg', title: 'Lord Murugan', cat: 'devotional' },
-      { file: 'assets/IMG_20261223_151958893_DOC.jpg', title: 'Baby Krishna', cat: 'devotional' },
-      { file: 'assets/IMG_20261223_151740878_DOC.jpg', title: 'Lord Ganesha', cat: 'devotional' }
+      { file: 'Bird.jpeg', title: 'Cockatoo Sketch', cat: 'birds' },
+      { file: 'Birds.jpeg', title: 'Pair of Birds', cat: 'birds' },
+      { file: 'Cute.jpeg', title: 'Strawberry Hat Girl', cat: 'kids' },
+      { file: 'Doll.jpeg', title: 'Princess Gown Sketch', cat: 'kids' },
+      { file: 'YasodhaKrishnan.jpeg', title: 'Yashoda & Baby Krishna', cat: 'devotional' },
+      { file: 'Murugar.jpeg', title: 'Lord Murugan', cat: 'devotional' },
+      { file: 'GokulaKrishna.jpeg', title: 'Baby Krishna', cat: 'devotional' },
+      { file: 'Vinayagar.jpeg', title: 'Lord Ganesha', cat: 'devotional' }
     ];
 
     const artGrid = document.getElementById('artGrid');
@@ -291,7 +291,7 @@
         .forEach(a => {
           const card = document.createElement('div');
           card.className = 'art-card';
-          card.innerHTML = `<img src="${a.file}" alt="${a.title}" loading="lazy" /><div class="art-meta"><strong>${a.title}</strong><span>${a.cat}</span></div>`;
+          card.innerHTML = `<img src="${a.file}" alt="${a.title}" loading="lazy" onerror="this.style.display='none';this.insertAdjacentHTML('afterend','<div style=\'height:220px;display:grid;place-items:center;background:#FDF8EE;color:#5F657D;font-weight:700;padding:12px;text-align:center\'>Missing ${a.file}</div>')" /><div class="art-meta"><strong>${a.title}</strong><span>${a.cat}</span></div>`;
           card.addEventListener('click', () => {
             lightboxImg.src = a.file;
             lightboxCaption.textContent = a.title;
@@ -342,7 +342,7 @@
     let lang = 'en';
     const copy = {
       en: {
-        navServices: 'Services', navPortfolio: 'Portfolio', navContact: 'Contact', navStudio: 'Student Studio',
+        navServices: 'Services', navPortfolio: 'Portfolio', navContact: 'Contact',
         eyebrow: '✨ Offline & Online Classes as Preferred • Ages 4–10', heroTitle: "Hi, I'm Meena Mallaiyaraj",
         heroLead: "Founder of Let's Build Artist. Drawing & craft classes for kids (ages 4–10), coloring books, Mandala art, Personalized art, Wall painting, Sand art, and custom celebration websites.",
         bookBtn: 'Book Free 30-Min Trial', viewBtn: 'View Artwork', statAges: 'Kids Ages', statTrial: 'Free Trial', statServices: 'Art Services',
@@ -359,7 +359,7 @@
         contactHeading: 'Book a Trial or Request Custom Work', contactSub: 'Prepare a ready-to-send WhatsApp message or copy it in one click.'
       },
       ta: {
-        navServices: 'சேவைகள்', navPortfolio: 'படைப்புகள்', navContact: 'தொடர்பு', navStudio: 'மாணவர் தளம்',
+        navServices: 'சேவைகள்', navPortfolio: 'படைப்புகள்', navContact: 'தொடர்பு',
         eyebrow: '✨ ஆஃப்லைன் அல்லது ஆன்லைன் வகுப்புகள் • வயது 4–10', heroTitle: 'வணக்கம், நான் மீனா மல்லையராஜ்',
         heroLead: "Let's Build Artist நிறுவனர். குழந்தைகள் (4–10) ஓவிய & கைவினை வகுப்புகள், வண்ணப் புத்தகங்கள், மண்டலா, தனிப்பயன் ஓவியம், சுவர் ஓவியம், மணல் ஓவியம் மற்றும் திருமண/பிறந்தநாள் இணைய அழைப்பிதழ்கள்.",
         bookBtn: 'இலவச 30 நிமிட வகுப்பு', viewBtn: 'படங்களைக் காண்க', statAges: 'குழந்தைகள் வயது', statTrial: 'இலவச வகுப்பு', statServices: 'கலை சேவைகள்',
