@@ -326,7 +326,8 @@
       const service = serviceSelect.value;
       const mode = document.getElementById('modeSelect').value;
       const notes = document.getElementById('notesInput').value.trim();
-      return `Hello Meena, I am ${name}. Interested in: ${service} (${mode}).${notes ? ' Notes: ' + notes : ''}`;
+      const refLink = service.includes('Web Designing') ? ' Reference: https://meenaf14.github.io/Shivan-Parvathy-Invites-you/' : '';
+      return `Hello Meena, I am ${name}. Interested in: ${service} (${mode}).${refLink}${notes ? ' Notes: ' + notes : ''}`;
     }
 
     document.getElementById('inquiryForm').addEventListener('submit', (e) => {
